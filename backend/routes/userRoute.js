@@ -17,14 +17,14 @@ import {
 
 const router = express.Router();
 
-/* ================= AUTH ================= */
+/* AUTH  */
 router.post("/register", register);
 router.post("/verify", verify);
 router.post("/reVerify", reVerify);
 router.post("/login", login);
 router.post("/logout", isAuthenticated, logout);
 
-/* ================= PROFILE ================= */
+/* PROFILE  */
 router.get("/me", isAuthenticated, (req, res) => {
   res.json({ success: true, user: req.user });
 });
@@ -68,7 +68,7 @@ router.put("/change-password", isAuthenticated, async (req, res) => {
   res.json({ success: true, message: "Password updated" });
 });
 
-/* ================= ADMIN ================= */
+/* ADMIN */
 router.get("/all-users", isAuthenticated, isAdmin, allUser);
 router.get("/get-user/:userId", getUserById);
 

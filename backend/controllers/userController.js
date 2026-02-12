@@ -1,4 +1,4 @@
-// controllers/userController.js
+
 import { User } from "../models/userModel.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
@@ -7,7 +7,7 @@ import { Session } from '../models/sessionModel.js';
 import { sendOTPMail } from "../emailVerify/sendOTPMail.js";
 
 
-// ================= REGISTER =================
+//  REGISTER 
 export const register = async (req, res) => {
   console.log("REGISTER CONTROLLER HIT");
 
@@ -51,7 +51,7 @@ export const register = async (req, res) => {
 };
 
 
-// ================= VERIFY EMAIL =================
+//  VERIFY EMAIL 
 export const verify = async (req, res) => {
   try {
     const authHeader = req.headers.authorization;
@@ -97,7 +97,7 @@ export const verify = async (req, res) => {
 };
 
 
-// ================= RE-VERIFY EMAIL =================
+// RE-VERIFY EMAIL
 export const reVerify = async (req, res) => {
   try {
     const { email } = req.body;
@@ -120,7 +120,7 @@ export const reVerify = async (req, res) => {
 };
 
 
-// ================= LOGIN =================
+// LOGIN 
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -143,12 +143,12 @@ export const login = async (req, res) => {
     const accessToken = jwt.sign({ id: existingUser._id }, process.env.SECRET_KEY, { expiresIn: "10d" });
     const refreshToken = jwt.sign({ id: existingUser._id }, process.env.SECRET_KEY, { expiresIn: "30d" });
 
-    // SET COOKIE HERE (this is what was missing)
+    // SET COOKIE HERE 
     res.cookie("accessToken", accessToken, {
       httpOnly: true,
-      secure: false,       // MUST be false in localhost
-      sameSite: "lax",     // MUST be lax in localhost
-      maxAge: 10 * 24 * 60 * 60 * 1000,  //10days
+      secure: false,       
+      sameSite: "lax",     
+      maxAge: 1 * 24 * 60 * 60 * 1000,  //1 days
     });
 
     existingUser.isLoggedIn = true;
@@ -173,7 +173,7 @@ export const login = async (req, res) => {
 
 
 
-// ================= LOGOUT =================
+//  LOGOUT 
 export const logout = async (req, res) => {
   try {
     const userId = req.id;
@@ -197,7 +197,7 @@ export const logout = async (req, res) => {
 };
 
 
-// ================= FORGOT PASSWORD =================
+//  FORGOT PASSWORD 
 export const forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
@@ -231,7 +231,7 @@ export const forgotPassword = async (req, res) => {
 };
 
 
-// ================= VERIFY OTP =================
+// VERIFY OTP 
 export const verifyOTP = async (req, res) => {
   try {
     const { otp } = req.body;
@@ -263,7 +263,7 @@ export const verifyOTP = async (req, res) => {
 };
 
 
-// ================= CHANGE PASSWORD =================
+// CHANGE PASSWORD 
 export const changePassword = async (req, res) => {
   try {
     const { newPassword, confirmPassword } = req.body;
@@ -292,7 +292,7 @@ export const changePassword = async (req, res) => {
 };
 
 
-// ================= ALL USERS =================
+// ALL USERS 
 export const allUser = async (req, res) => {
   try {
     const users = await User.find();
@@ -304,7 +304,7 @@ export const allUser = async (req, res) => {
 };
 
 
-// ================= GET USER BY ID =================
+//  GET USER BY ID 
 export const getUserById = async (req, res) => {
   try {
     const { userId } = req.params;

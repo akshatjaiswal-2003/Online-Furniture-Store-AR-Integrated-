@@ -6,8 +6,8 @@ const productSchema = new mongoose.Schema(
     description: { type: String, default: "" },
     price: { type: Number, required: true },
 
-    category: { type: String, index: true },   // Beds, Sofas
-    room: { type: String, index: true },       // bedroom, living-room
+    category: { type: String, index: true },   
+    room: { type: String, index: true },       
 
     img: { type: String, default: "" },
     modelUrl: { type: String, default: "" },
@@ -32,6 +32,6 @@ const productSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// ✅ DEFAULT EXPORT (IMPORTANT)
+// DEFAULT EXPORT (IMPORTANT)
 const Product = mongoose.model("Product", productSchema);
 export default Product;
